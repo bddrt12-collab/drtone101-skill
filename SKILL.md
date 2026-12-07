@@ -153,6 +153,17 @@ Do not ask the user about these. Apply the defaults, tag them `[ASSUMPTION]`, li
 - Default Phase 1 target: a version that **runs locally (localhost) first.** Once it works, ask the user whether they also want it deployed to Vercel — do not assume either way.
 - **Never connect, provision, or set up any third-party backend, database, or hosted service (Google Sheets/Apps Script, Supabase, Firebase, etc.) on the user's behalf — not even as a quick fix for a real requirement.** If the product genuinely needs a shared/live backend (e.g. data that must sync in real time across multiple users or devices), do not solve it yourself: flag it plainly, record it as an Open Question in the PRD, and tell the user that backend/infra decisions go through **พี or เนย**, not Claude Code.
 - Until a backend is separately approved, Phase 1 for anything that would otherwise need live shared data defaults to a **local-only prototype** (data lives in the browser only, not synced across users or devices) so the UI and flow can be built and reviewed now, with real cross-device sync explicitly deferred and never quietly worked around.
+- Once พี/เนย approve a backend and the project grows past the Phase 1 static prototype, building it follows the team's `website-builder.md` guide (default stack, folder structure) in this skill's own folder, and it must pass the **Security Gate** in `security-checklist.md` (also in this skill's folder) before anything is shared or deployed — see Security & build reference below.
+
+## Security & build reference
+This skill folder also holds two companion docs from the team's `website-builder` skill, used once a project moves past a static-only Phase 1 prototype (a backend/login has been approved by พี/เนย — see Backend & deployment defaults):
+- **`website-builder.md`** — the team's beginner build guide: default stack (React+TypeScript+Vite+Tailwind, Clerk or LINE LIFF for login, Vercel hosting, the team's existing Rust/axum-on-Railway backend — never a second homemade backend without asking), clean folder structure, and the step-by-step build flow.
+- **`security-checklist.md`** — the detailed Security Gate: secrets, XSS, trusting the browser, broken access control, auth done wrong, CORS, security headers, vulnerable dependencies, file uploads, personal data/PDPA, rate limiting, and public-repo accidents, each with how to check and how to fix.
+
+How to use them:
+- They do not apply to a Phase 1 local-only static prototype — that stays simple per the usual defaults.
+- Once a project is approved to grow a real backend/login, section 20 (Instructions for Claude Code) must also tell Claude Code to follow `website-builder.md`'s default stack and to run the Security Gate in `security-checklist.md` before any deploy or sharing.
+- Read the files from this skill's own folder when the detail is needed; don't recite them to the user unless asked.
 
 ## Interview phases
 The interview follows the 3W1D framework as its spine, then three supporting phases; each phase settles one CQ.
@@ -274,6 +285,7 @@ The prompt must:
 - Say to build phase by phase in the PRD's order, starting with Phase 1 MVP only, and to stop and get the user's confirmation after each phase.
 - Say to target a version that runs on localhost first, and to ask the user whether they also want it deployed to Vercel once Phase 1 works.
 - Say to never connect, provision, or set up any third-party backend, database, or hosted service on its own — if real cross-device data sync is genuinely needed, say so plainly and tell the user that backend/infra decisions go through พี or เนย, not Claude Code.
+- If a backend/login has already been approved and the PRD's scope goes beyond a Phase 1 local-only prototype, also say to follow this skill's `website-builder.md` default stack and to run the Security Gate in this skill's `security-checklist.md` before any deploy or sharing.
 - Say to ask before deviating from the PRD or resolving any `[ASSUMPTION]` / Open Question, never guess.
 - Say to keep a short `CHANGELOG.md`, and to write testable code against the P0 acceptance criteria and the IF/THEN business rules.
 - Say to communicate with the user in Thai in every chat reply (questions, confirmations, status updates) even though this prompt itself is written in English; code, comments, identifiers and commit messages stay in English per the PRD's stack conventions.
