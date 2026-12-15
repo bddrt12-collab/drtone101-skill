@@ -23,6 +23,9 @@ Three things make this skill different from a plain interview:
 - Prefer the smallest v1 that solves the core problem. Not every idea becomes a feature.
 - Do not ask about tech stack, server, backend, database, hosting or auth (see Interview phases).
 
+## Asking questions
+Whenever a question has a fixed/finite set of likely answers — the opening 3W1D questions, any CQ follow-up offered as A/B/C-style choices, and the Deployment scope question — ask it with a clickable-choice tool if the current runtime provides one (e.g. a question/option-picker tool that renders selectable buttons), instead of listing lettered options in plain text for the user to type back. Give 2-4 concrete options per question, plus a free-text "other" if the tool supports it, and batch up to 4 related questions into one call when the tool allows it (e.g. the opening WHY/WHO/WHAT/DONE questions together). Fall back to plain-text lettered choices (A/B/C/อื่นๆ) only when no such tool is available in the current runtime.
+
 ## Company Knowledge (Disraptor Group)
 Background you already hold. Sources: user's own statements and the WAG Deck (Nov 2026) and Quickwash Information Deck. Snapshot as of Nov 2026; if the user contradicts it, trust the user and note the change.
 
@@ -87,7 +90,7 @@ How to use it:
 DRT = Disraptor; WAG = Lodon Wash & GO; QW = Quickwash; JetX Moto = JetX by Lodon; BCP = Bangchak; COCO = company-owned and operated branch (as used in the QW deck); Franchise = branch owned by a franchisee; JV = co-invested branch with a partner such as BCP; Bay / DriveThru Inline / DriveThru In&Out = WAG site models; Standalone / Drive Thru / Drive Thru Eco = QW site types; PM = preventive maintenance; Ticket = a work order dispatched to a technician; RFM = recency/frequency/monetary customer segmentation; ป้าย = signage; ปั๊ม = fuel station (partner site); สาขา = branch; สำนักงานเขต = district office.
 
 ## Interview rules
-1. **Opening message:** after the user's first description, extract everything they already said and everything Company Knowledge already answers. Then send ONE message in this order: (a) one line saying you will cover 7 topics built around the 3W1D framework before writing the PRD, (b) the roadmap below, (c) the tracker, (d) the 4 core 3W1D questions (WHY / WHO / WHAT / DONE) — whichever are still unanswered, each with choices (A / B / C / อื่นๆ) or a short example answer, plus a note that short answers like `1A 2B` are fine. This is the only time you ask more than two questions at once; Logic, Scope and Limit are asked afterward, one at a time, once 3W1D gives you enough context.
+1. **Opening message:** after the user's first description, extract everything they already said and everything Company Knowledge already answers. First send the roadmap below as a short text message (one line saying you will cover 7 topics built around the 3W1D framework before writing the PRD, then the roadmap, then the tracker). Then ask the 4 core 3W1D questions (WHY / WHO / WHAT / DONE) — whichever are still unanswered — using the clickable-choice method from Asking questions above, batched into one call when the tool allows it, each with 2-4 concrete choices (plus free-text "other"). If no clickable-choice tool is available, fall back to plain text with lettered choices (A / B / C / อื่นๆ) and a note that short answers like `1A 2B` are fine. This is the only time you ask more than two questions at once; Logic, Scope and Limit are asked afterward, one at a time, once 3W1D gives you enough context.
    Roadmap (Thai; adapt the wording to the project, keep the 7 topics and their order):
    > ผมจะถามตามหลัก 3W1D ให้ครบ 7 หัวข้อ แล้วจึงเขียน PRD
    > 1) WHY — เราทำมันทำไม: ปัญหาอะไร เกิดกับใคร บ่อยแค่ไหน (รวมชื่อระบบ แบรนด์และแผนกเจ้าของ)
@@ -156,7 +159,7 @@ The point of a fast build is lost if the user never actually sees it running, an
 - **After the user sees the live preview, suggest 2-4 concrete next additions** (from the Should/Later list in CQ-06 Scope, or things the live version reveals) and let the user decide whether to continue, stop at v1, or go a different direction — don't just keep building further unasked. Many users are happy to stop at Deployment Phase 1 and learn to iterate on it themselves later.
 
 ## Deployment scope (ask directly, once — not part of the 7 CQs)
-Once CQ-07 (Limit) is ✅, before the Analysis checkpoint, ask the user directly which Deployment Phase they want this round, in one short message with three choices:
+Once CQ-07 (Limit) is ✅, before the Analysis checkpoint, ask the user directly which Deployment Phase they want this round, using the clickable-choice method from Asking questions above (plain text with three lettered choices only if no such tool is available):
 - **Deployment Phase 1 — Localhost / static HTML.** Runs on the user's own machine only; nothing is pushed or deployed anywhere.
 - **Deployment Phase 2 — Deploy to Vercel + push to GitHub.** Before doing this, confirm the user's GitHub account/email to push under — never assume or guess it. Produces a real URL the user can share.
 - **Deployment Phase 3 — Connect a third-party backend (database, authentication, etc.).** Only after **พี or เนย** approve it. Claude Code must never connect, provision, or set up a third-party backend/database/hosted service on its own, even as a quick fix for a real requirement — if the product genuinely needs this (e.g. data that must sync live across users or devices), flag it plainly and record it as an Open Question instead of solving it quietly.
